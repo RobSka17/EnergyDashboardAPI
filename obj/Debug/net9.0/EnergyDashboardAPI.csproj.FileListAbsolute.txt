@@ -30,3 +30,4 @@
 /home/rob/Documents/EnergyDashboardAPI/EnergyDashboardAPI/obj/Debug/net9.0/EnergyDashboardAPI.pdb
 /home/rob/Documents/EnergyDashboardAPI/EnergyDashboardAPI/obj/Debug/net9.0/EnergyDashboardAPI.genruntimeconfig.cache
 /home/rob/Documents/EnergyDashboardAPI/EnergyDashboardAPI/obj/Debug/net9.0/ref/EnergyDashboardAPI.dll
+/home/rob/Documents/EnergyDashboardAPI/EnergyDashboardAPI/obj/Debug/net9.0/EnergyDashboardAPI.sourcelink.json

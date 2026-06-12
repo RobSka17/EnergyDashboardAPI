@@ -1,5 +1,5 @@
 using EnergyDashboardAPI.Factories;
-using EnergyDashboardAPI.Models;
+using EnergyDashboardAPI.Models.Dto;
 
 var AllowSpecificOrigins = "_allowSpecificOrigins";
 var DashboardClientDevServerOrigin = "http://localhost:5173";
@@ -33,16 +33,15 @@ app.UseHttpsRedirection();
 
 app.MapGet("/sectors", () =>
 {
-    Sector[] sectors = SectorFactory.GetSectors();
-    SectorsResponse response = new (sectors);
-    return Results.Ok(response);
+    SectorSummaryDto[] sectors = SectorFactory.GetSectors();
+    return Results.Ok(sectors);
 });
 
 app.MapGet("/sector", (string name) =>
 {
     try
     {
-        Sector sector = SectorFactory.GetSector(name);
+        SectorDto sector = SectorFactory.GetSector(name);
         if(string.IsNullOrEmpty(sector.Name)) return Results.NotFound();
         return Results.Ok(sector);
     }

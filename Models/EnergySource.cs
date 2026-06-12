@@ -7,6 +7,7 @@ namespace EnergyDashboardAPI.Models
         [JsonPropertyName("Name")]
         public string Name { get; private set; } = name;
         [JsonPropertyName("Amount")]
+
         public decimal Amount { get; private set; } = amount;
     }
 }

@@ -1,11 +1,10 @@
 using EnergyDashboardAPI.Models;
+using EnergyDashboardAPI.Models.Dto;
 
 namespace EnergyDashboardAPI.Factories
 {
     public static class SectorFactory
     {
-        private static readonly Sector EmptySector = new(string.Empty, string.Empty, []);
-
         private static readonly EnergySource[] SectorAEnergySources =
         {
             new("Solar", 10000),
@@ -34,20 +33,36 @@ namespace EnergyDashboardAPI.Factories
 
         private static readonly Sector[] AllSectors =
         {
-            new("sector-a", "Sector A", SectorAEnergySources),
-            new("sector-b", "Sector B", SectorBEnergySources),
-            new("sector-c", "Sector C", SectorCEnergySources),
-            new("sector-d", "Sector D", SectorDEnergySources)
+            new("sector-a", "Sector A", SectorAEnergySources, 90),
+            new("sector-b", "Sector B", SectorBEnergySources, 88),
+            new("sector-c", "Sector C", SectorCEnergySources, 93),
+            new("sector-d", "Sector D", SectorDEnergySources, 97)
         };
 
-        public static Sector[] GetSectors() => AllSectors;
+        public static Sector[] GetAllSectors() => AllSectors;
 
-        public static Sector GetSector(string name)
+        public static SectorSummaryDto[] GetSectors() => AllSectors.Select(s =>
+            new SectorSummaryDto()
+            {
+                Name = s.Name,
+                DisplayName = s.DisplayName,
+                EnergySources = s.EnergySources
+            }
+        ).ToArray();
+
+        public static SectorDto GetSector(string name)
         {
             try
             {
-                if(!AllSectors.Any(s => s.Name == name)) return EmptySector;
-                return AllSectors.First(s => s.Name == name);
+                if(!AllSectors.Any(s => s.Name == name)) return new SectorDto();
+                Sector sector = AllSectors.First(s => s.Name == name);
+                return new SectorDto()
+                {
+                    Name = sector.Name,
+                    DisplayName = sector.DisplayName,
+                    EnergySources = sector.EnergySources,
+                    Efficiency = sector.Efficiency
+                };
             }
             catch(Exception e)
             {
